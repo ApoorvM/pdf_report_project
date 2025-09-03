@@ -1,0 +1,12 @@
+{
+  "order": ["Information", "IntroText", "Table1", "Chart1", "Chart2"],
+  "content": {
+    "Information": {"value": {"info1": "val1", "info2": "val2"}, "type": "info"},
+    "IntroText": {"title": "Introduction", "value": "Some intro text here.", "type": "text"},
+    "Table1": {"value": [[1, 3], [2, 4]], "columns": ["A", "B"], "subtitle": "Sample Table", "type": "table"},
+    "Chart1": {"value": "chart1.png", "subtitle": "Line Chart", "type": "chart"},
+    "Chart2": {"value": "chart2.png", "subtitle": "Bar Chart", "type": "chart"}
+  },
+  "title": "Sample Report",
+  "subtitle": "Subtitle Example"
+}
