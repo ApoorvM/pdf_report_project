@@ -1,82 +1,87 @@
-# PDF Report Project
+# PDF Report Generator
 
-Generate professional PDF reports with tables, charts, and a table of contents using borb.
-
-## Features
-- Front page with title, subtitle, and date
-- Table of contents (TOC) as the second page
-- Info sections, text, tables (from pandas DataFrames), and charts (from matplotlib figures)
-- Green lines in header and footer
-- Page numbers in the footer
+Generate PDF reports from Python objects or JSON definitions. The package supports cover pages, a table of contents, text sections, key/value information blocks, pandas-backed tables, and charts.
 
 ## Installation
 
 ```bash
 pip install -r requirements.txt
+pip install -e .
 ```
 
-## Usage
-
-1. Prepare your data and charts in Python (see sample below).
-2. Create a content dictionary and order list.
-3. Use `PDFReportGenerator` to generate the PDF.
-
-### Example
+## Python API
 
 ```python
 import pandas as pd
 import matplotlib.pyplot as plt
-from Borbcheck import PDFReportGenerator
 
-# Sample DataFrame
-df = pd.DataFrame({"A": [1, 2], "B": [3, 4]})
+from pdf_report_generator import PDFReportGenerator, write_pdf
 
-# Sample charts
-fig1, ax1 = plt.subplots()
-ax1.plot([1, 2, 3], [4, 5, 6])
-fig2, ax2 = plt.subplots()
-ax2.bar([1, 2, 3], [6, 5, 4])
+dataframe = pd.DataFrame({"Month": ["January", "February"], "Revenue": [12000, 14600]})
 
-order = ["Information", "IntroText", "Table1", "Chart1", "Chart2"]
-content = {
-    "Information": {"value": {"info1": "val1", "info2": "val2"}, "type": "info"},
-    "IntroText": {"title": "Introduction", "value": "Some intro text here.", "type": "text"},
-    "Table1": {"value": df, "subtitle": "Sample Table", "type": "table"},
-    "Chart1": {"value": fig1, "subtitle": "Line Chart", "type": "chart"},
-    "Chart2": {"value": fig2, "subtitle": "Bar Chart", "type": "chart"},
+figure, axis = plt.subplots()
+axis.plot(["January", "February"], [12000, 14600])
+
+section_order = ["Information", "Revenue Table", "Revenue Chart"]
+sections = {
+    "Information": {"type": "info", "value": {"Prepared By": "Report Automation"}},
+    "Revenue Table": {"type": "table", "value": dataframe, "subtitle": "Monthly Revenue"},
+    "Revenue Chart": {"type": "chart", "value": figure, "subtitle": "Revenue Trend"},
 }
 
-report = PDFReportGenerator(order, content, "Sample Report", "Subtitle Example")
-pdf_bytes = report.create_pdf()
-
-with open("sample_report.pdf", "wb") as f:
-    f.write(pdf_bytes)
+write_pdf("report.pdf", section_order, sections, "Monthly Business Report")
 ```
 
-## Sample JSON Structure
+If you only need bytes, use `PDFReportGenerator(...).create_pdf()` or `generate_pdf(...)`.
+
+## CLI
+
+Generate a PDF from JSON:
+
+```bash
+python -m pdf_report_generator.cli sample_content.json output.pdf
+```
+
+After installation, use the console command:
+
+```bash
+pdf-report sample_content.json output.pdf
+```
+
+Optional accent color:
+
+```bash
+pdf-report sample_content.json output.pdf --accent-color 005A9C
+```
+
+## JSON Format
 
 ```json
 {
-  "order": ["Information", "IntroText", "Table1", "Chart1", "Chart2"],
-  "content": {
-    "Information": {"value": {"info1": "val1", "info2": "val2"}, "type": "info"},
-    "IntroText": {"title": "Introduction", "value": "Some intro text here.", "type": "text"},
-    "Table1": {"value": [[1, 3], [2, 4]], "columns": ["A", "B"], "subtitle": "Sample Table", "type": "table"},
-    "Chart1": {"value": "chart1.png", "subtitle": "Line Chart", "type": "chart"},
-    "Chart2": {"value": "chart2.png", "subtitle": "Bar Chart", "type": "chart"}
-  },
   "title": "Sample Report",
-  "subtitle": "Subtitle Example"
+  "subtitle": "JSON-driven report example",
+  "order": ["Information", "Table1", "Chart1"],
+  "content": {
+    "Information": {
+      "type": "info",
+      "value": {"Prepared By": "Report Automation"}
+    },
+    "Table1": {
+      "type": "table",
+      "columns": ["Month", "Revenue"],
+      "value": [["January", 12000], ["February", 14600]]
+    },
+    "Chart1": {
+      "type": "chart",
+      "value": {
+        "chart_type": "line",
+        "x": ["January", "February"],
+        "y": [12000, 14600],
+        "title": "Monthly Revenue"
+      }
+    }
+  }
 }
 ```
 
-## Documentation
-
-- See `Borbcheck.py` for the main class and methods.
-- All you need is to create the content dictionary and order list as shown above.
-- Charts must be matplotlib figures.
-- Tables must be pandas DataFrames.
-- Info and text sections are simple dicts/strings.
-
-## License
-MIT
+Supported JSON chart types are `line`, `bar`, `scatter`, `histogram`, and `pie`. A chart value can also be an image path.

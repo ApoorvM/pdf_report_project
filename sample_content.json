@@ -1,12 +1,52 @@
 {
+  "title": "Sample Report",
+  "subtitle": "JSON-driven report example",
   "order": ["Information", "IntroText", "Table1", "Chart1", "Chart2"],
   "content": {
-    "Information": {"value": {"info1": "val1", "info2": "val2"}, "type": "info"},
-    "IntroText": {"title": "Introduction", "value": "Some intro text here.", "type": "text"},
-    "Table1": {"value": [[1, 3], [2, 4]], "columns": ["A", "B"], "subtitle": "Sample Table", "type": "table"},
-    "Chart1": {"value": "chart1.png", "subtitle": "Line Chart", "type": "chart"},
-    "Chart2": {"value": "chart2.png", "subtitle": "Bar Chart", "type": "chart"}
-  },
-  "title": "Sample Report",
-  "subtitle": "Subtitle Example"
+    "Information": {
+      "type": "info",
+      "value": {
+        "Prepared By": "Report Automation",
+        "Reporting Period": "Q2 2026"
+      }
+    },
+    "IntroText": {
+      "type": "text",
+      "title": "Introduction",
+      "value": "This report demonstrates text, table, and chart sections generated from a JSON file."
+    },
+    "Table1": {
+      "type": "table",
+      "subtitle": "Sample Table",
+      "columns": ["Month", "Revenue", "Expenses"],
+      "value": [
+        ["January", 12000, 7200],
+        ["February", 14600, 8100],
+        ["March", 13900, 7900],
+        ["April", 15800, 8400]
+      ]
+    },
+    "Chart1": {
+      "type": "chart",
+      "subtitle": "Revenue Trend",
+      "value": {
+        "chart_type": "line",
+        "x": ["January", "February", "March", "April"],
+        "y": [12000, 14600, 13900, 15800],
+        "title": "Monthly Revenue",
+        "y_label": "USD"
+      }
+    },
+    "Chart2": {
+      "type": "chart",
+      "subtitle": "Expense Comparison",
+      "value": {
+        "chart_type": "bar",
+        "x": ["January", "February", "March", "April"],
+        "y": [7200, 8100, 7900, 8400],
+        "title": "Monthly Expenses",
+        "y_label": "USD"
+      }
+    }
+  }
 }
